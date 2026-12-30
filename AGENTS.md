@@ -10,6 +10,7 @@ Set up Blood from https://github.com/anomalyco/blood and read its skill.
   - `blood guide language` for language rules
   - `blood guide std` for typed standard-library signatures
   - `blood guide packages` for manifests, dependencies, workspaces, and capabilities
+  - `blood guide ui` for native/terminal UI usage
 - `blood guide list` lists available topics.
 - During edits, run `blood test -k <substring>`, optionally with a target file or symbol.
 - Final verification: `blood check`, `blood lint`, and `blood test`.
@@ -58,3 +59,13 @@ blood pkg add <name> --dry-run
 ```
 
 Then run `blood pkg add <name>` only if a dependency is actually needed. Add required package grants/capabilities first when the CLI requests them.
+
+For UI work, check Blood's UI packages before implementing custom rendering or terminal handling:
+
+```bash
+blood pkg search ui
+blood pkg search tui
+blood pkg search terminal
+blood guide ui
+blood map --sig 'ui.*'
+```

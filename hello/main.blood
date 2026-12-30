@@ -1,16 +1,42 @@
 namespace hello
 
-// greetメソッド
 pub fn greet() -> str {
     "hello from hello\n"
 }
 
-// メイン関数
-pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
-    std.sys.Stdio.write_out(greet())?
+@derive(Copy, Eq) enum Msg {
+    Toggle
 }
 
-// テストコード
+@derive(Copy) struct AppState {
+    enabled: bool = false
+}
+
+fn draw(state: AppState, mut view: ui.View<Msg>) {
+    view.col("content", ui.Box { gap: 8.0 }) { mut view =>
+        view.text("title", "Blood desktop UI sample", ui.StyleId.none())
+        view.text("greeting", greet().trim(), ui.StyleId.none())
+        ui.kit.switch(mut view, "enabled", "Sample feature", state.enabled, Msg.Toggle, .Dark)
+        view.text(
+            "status",
+            if state.enabled { "Feature is on" } else { "Feature is off" },
+            ui.StyleId.none()
+        )
+    }
+}
+
+fn update(mut state: AppState, move msg: Msg, mut _cmds: ui.Cmds<Msg>) {
+    match move msg {
+        Msg.Toggle => state.enabled = !state.enabled
+    }
+}
+
+pub fn main() -> u8 {
+    provide { ui.WindowHost } {
+        ui.app.run("Blood sample", 420.0, 220.0, AppState {}, draw, update)
+    }
+}
+
 test "greets" {
     assert greet() == "hello from hello\n"
 }

@@ -29,6 +29,7 @@ blood test -k greets
 ```
 
 Use `blood guide` for language syntax and laws, `blood guide std` for typed standard-library signatures, and `blood guide list` for available guide topics. `blood test --help` and `blood build --help` document additional test and build flags.
+Use `blood guide ui` for native and terminal UI conventions.
 
 Both `blood check` and `blood test` auto-sync disk-backed package state, so edits do not require a separate sync step.
 
@@ -50,3 +51,18 @@ The program uses Blood's explicit effect model: `main` declares `needs { std.sys
 - Preserve test names as concise behavior descriptions, and place assertions in `test "..." { ... }` blocks.
 - Use `blood guide` instead of guessing Blood syntax, stdlib APIs, effect syntax, or capability rules.
 - Before adding a reusable package dependency, use `blood pkg search [QUERY...]` and `blood pkg add NAME --dry-run` to inspect availability and whether it fits the package.
+
+## UI packages
+
+Check existing Blood UI support before creating custom UI or terminal code:
+
+```bash
+blood pkg search ui
+blood pkg search tui
+blood pkg search terminal
+blood guide ui
+blood map --sig 'ui.*'
+blood pkg add ui --dry-run
+```
+
+UI packages remain subject to the package manifest's dependencies and capability grants. Declare their required host effects explicitly and add grants through the package workflow rather than widening `Host` or using FFI without a need.
