@@ -1,0 +1,16 @@
+namespace hello
+
+// greetメソッド
+pub fn greet() -> str {
+    "hello from hello\n"
+}
+
+// メイン関数
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out(greet())?
+}
+
+// テストコード
+test "greets" {
+    assert greet() == "hello from hello\n"
+}
